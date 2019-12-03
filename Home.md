@@ -1,6 +1,5 @@
  # Kollégiumfejlesztési Projekt
 ***
-
 ## A projekt célja
 A projekt célja, hogy egy demonstrációs célra alkalmas prototípust lehessen szemlélteni vele, ami a jelenleg használt kollégiumi ujjlenyomatos rendszer kiegészítése, mellyel a szobákba történő belépést is meg lehet valósítani. 
 
