@@ -22,7 +22,8 @@ A projekt az első gondolatok szerint egy ujjlenyomatolvasóval operáló protot
 - Arduino Leonardo futtatási környezet
 
 ## Forráskód
-```byte motorPin1=13;
+```c
+byte motorPin1=13;
 byte motorPin2=12;
 byte motorPin3=8;
 byte motorPin4=6;
@@ -173,7 +174,7 @@ void open(){
   digitalWrite(3,0);
 
 }
-```c
+```
 ## Tesztelés
 
 ## Fejlesztési lehetőségek
