@@ -13,9 +13,9 @@ A projekt az első gondolatok szerint egy ujjlenyomatolvasóval operáló protot
 
 ## Felhasznált elemek
 - Arduino Leonardo
-- 3 db mini gomb
+- 3 db mini nyomógomb
 - 1 db RGB LED
-- 1 db motor
+- 1 db DC motor
 
 ## Környezet
 - Arduino IDE fejlesztői környezet
@@ -28,5 +28,5 @@ A projekt az első gondolatok szerint egy ujjlenyomatolvasóval operáló protot
 ## Fejlesztési lehetőségek
 - A jelenlegi fázisban mi egy olyan prototípust készítettünk, mely gombokkal operál, valamint az adatokat egy Excel fájlba gyűjti, mely természetesen csak a prototípus adatmennyiségét képes kezelni. Az értesítési rendszer e-mail-en keresztül működik.
 - A következő fázisban, azaz a tényleges üzembe helyezés során a nagyobb adatmennyiség tárolásának érdekében egy SQL-adatbázis (pl.: MySQL, mely ingyenesen letölthető) használata javasolt. Ebben a fázisban, amennyiben a modell nincs hálózatra kötve egy ujjlenyomathoz supervisor-i jogosultságot lehetne kötni, mellyel minden szobához hálózat nélkül is hozzá lehetne rendelni az ujjlenyomatokat.
-- A második fázisban a hálózatra kötés következne, mely segítségével egy központi server segítségével az egész rendszer távfelügyelettel működtethető volna.
+- A második fázisban a hálózatra kötés következne, mely segítségével egy központi server segítségével az egész rendszer távfelügyelettel működtethető volna, a jelenlegi rendszerbe integrálható lenne.
 - Egyéb felhasználási területe lehet egy munkaidő figyelőre rendszer, melyben a nap első belépése és utolsó kilépése közt eltelt időt lehetne megfigyelni, pl.: az egyetemi dolgozók esetében.
