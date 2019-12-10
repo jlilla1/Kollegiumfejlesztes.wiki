@@ -1,7 +1,7 @@
 # Fejlesztői dokumentáció
 
 ## Feladat
-A kollégiumfejlesztési projekt az ajtónyitórendszer modernizálását mutatja be. A fejlesztés lényege a kulcsok lecserélése ujjlenyomatolvasókra, melyek beépítése nem igényelne komolyabb szerkezeti változtatást, valamint költséghatékony módon történne. Az időbeli, valamint anyagi korlát miatt ez csak egy prototípus, mely az ujjlenyomatolvasó helyett gombokkal operál. Az ajtó egy motor segítségével nyílik ki, vagy záródik be, melyet a belépő jogosultsága határoz meg. A modellben az egyes gombok jelentik az egyes jogosultságokat, ezek a tulajdonos, a vendég és az idegen. A rendszer a tulajdonosokat e-mail-ben értesíti, amennyiben egy vendég belépett a szobába (az értesítés tartalmazza azt is, hogy a vendég mely tulajdonoshoz kapcsolható). A jelenlegi rendszer a belépési adatokat egy Excel táblába gyűjti ki, a választás okára a későbbiekben szintén visszatérek.
+A kollégiumfejlesztési projekt az ajtónyitórendszer modernizálását mutatja be. A fejlesztés lényege a kulcsok lecserélése ujjlenyomatolvasókra, melyek beépítése nem igényelne komolyabb szerkezeti változtatást, valamint költséghatékony módon történne. Az időbeli, valamint anyagi korlát miatt ez csak egy prototípus, mely az ujjlenyomatolvasó helyett gombokkal operál. Az ajtó egy motor segítségével nyílik ki, vagy záródik be, melyet a belépő jogosultsága határoz meg. A modellben az egyes gombok jelentik az egyes jogosultságokat, ezek a tulajdonos, a vendég és az idegen. A rendszer a tulajdonosokat e-mail-ben értesíti, amennyiben egy vendég belépett a szobába (az értesítés tartalmazza azt is, hogy a vendég mely tulajdonoshoz kapcsolható). A jelenlegi rendszer a belépési adatokat egy Excel táblába gyűjti ki.
 
 ## Tervezési fázis
 A projekt az első gondolatok szerint egy ujjlenyomatolvasóval operáló prototípus lett volna, ám ezt az ötletet elvetettük (az okára a „Felmerülő problémák” cím alatt fogok kitérni). Az ujjlenyomatolvasót először négy, majd három nyomógombra cseréltük, melyek eredetileg 1-1 LED-del voltak összekapcsolva, melyet a későbbiek folyamán egy RGB LED-re cseréltünk a kábelek átláthatósága és a letisztultabb forma érdekében. 
@@ -29,7 +29,9 @@ byte motorPin3=8;
 byte motorPin4=6;
 byte motorPin5=5;
 byte motorPin6=3;
-
+```
+Itt a motor bekötése látható, a byte típust memóriatakarékosság szempontjából előnyösnek találtuk, ezért használjuk, illetve a továbbiakban az int típus is erre szolgál. Mivel nem rendelkeztünk külön motorvezérlő egységgel, így ennél kesevebb kábellel nem tudtunk elegendő áramot juttatni a motorba. Itt a tömbben tárolás is megfelelő opció lehet.
+```c
 struct tulaj{
   char nev[30];
   char nept[7];
@@ -46,13 +48,23 @@ struct LED{
   byte ledPin;
   byte buttonPin;
 };
+```
+Itt definiáljuk a használt struct-okat. A tulaj, illetve a vendeg a belépő jogosultságokhoz tartozó struktúrák, melyekben megtalálhatóak az egyértelmű azonosításhoz szükséges adatok, azaz a név (nev) és a Neptun-kód (nept). Mindez az egyértelmű hozzárendelést szolgálja. A tulaj esetén szerepel még az egyes személyekhez tartozó vendégek száma (vdb). A kollégiumi szabályzat szerint egy embernek legfeljebb három vendége lehet, így nincs szükség byte-nál nagyobb típusra. A vendeg struct-ban szereplő tulaj mezőre amiatt van szükség, hogy meg tudjuk határozni, hogy, mely vendég, mely lakóhoz tartozik. Erre biztonsági és felelősségvállalási szempontok miatt van szükség. Mindkét esetben a nept mező korlátja a zárókarakterek végett 6 helyett 7-re van állítva. 
+A LED struct-ban az egyes LED színekhez rendeljük hozzé a gombokat.
+```c
 const LED myLed[] ={{10,4},{9,2},{11,7}};
 
 tulaj T[]={{"Janoki Lilla","G4O424",0},{"Ori Viktoria","KH12Q2",0},{"Soos Brigitta","T42LZ8",0},{"Pap Martin Felician","GW1EP3",0}};
 vendeg V[12]={{"Gipsz Jakab","AAAAAA",0},{"John Doe","BBBBBB",0},{"Valaki Valami","CCCCCC",0},{"Michael Jackson","DDDDDD",2},{"Selena Gomez","EEEEEE",3},{"Palvin Barbara","FFFFFF",3}};
 byte buttonState = 0; 
 byte n = 10;
-
+```
+Mivel a LED-ek, illetve a gombok bemenete is fix, így a konstans megfelelő megoldás, a tömb a három LED színek megfelelően a LED lábak, valamint a hozzájuk tartozó gombok bemeneteit kapcsolja össze.
+A tulaj tömbbe a szobában lakó személyek vannak felvéve, ami természetesen egy mindennapokban használt rendszer esetén változó. Így az adatbázisban egy szobaszám oszlop felvételével lehetne kiválasztani, hogy mely szoba lakóinak nevére van szükség.
+A vendeg tömb fix 12 elemének oka az, hogy minden lakóhoz legfeljebb 3 vendég tartozhaz, a szoba lakói pedig maximum 4-en lehetnek. Amennyiben adatbázist használunk, az utolsó mezőben valószínűleg egy név fog szerepelni, de mivel mi fixen 4 személlyel dolgoztunk, a helytakarékosság miatt indexeket használtunk a vendégek és a tulajok összekötéséhez.
+A buttonState értéke alaphelyzetben 0, lényegében egy bool változóként funkcionál, értéke 0 vagy 1 lehet, amennyiben 0, akkor a gomb nincs lenyomva.
+Az n segédváltozó csak a szimuláció része, a random generáláshoz szükséges. A alapértéknek a generáláson kívül eső értéket adtunk.
+```c
 void setup() {
   
   Serial.begin(9600);
@@ -81,7 +93,8 @@ void setup() {
 
   Serial.println("RESETTIMER"); 
 }
-
+```
+```c
 void loop() {
   for(byte i =0; i<3; i++){
      buttonState = digitalRead(myLed[i].buttonPin);
@@ -136,7 +149,8 @@ void loop() {
     }    
   }
 }
-
+```
+```c
 void open(){
   digitalWrite(13,0);
   digitalWrite(12,0);
