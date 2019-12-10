@@ -9,6 +9,7 @@ A kollégiumfejlesztési projekt az ajtónyitórendszer modernizálását mutatj
 
 ## Használat
 A beléptető rendszer a gombok lenyomásának megfelelően nyitja ki vagy hagyja zárva az ajtót. 
+
 A gombok, LED-k és funkcióik:
 
 | Jogosultság | Sorszám | LED szín | Gomb pin | LED pin |
