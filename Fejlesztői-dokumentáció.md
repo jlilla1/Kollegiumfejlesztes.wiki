@@ -35,6 +35,7 @@ A gombok, LED-k és funkcióik:
 - Arduino Leonardo futtatási környezet
 
 ## Forráskód
+### Alapprogram (projekt1.0):
 ```c
 byte motorPin1=13;
 byte motorPin2=12;
@@ -205,6 +206,77 @@ void open(){
 }
 ```
 Ez a függvény nyitja ki az ajtót, azaz forgatja el a motort. A forgatási mechanizmus 350-ig fut (mivel így fordul el 90°-kal), majd 5s késleltetés után visszafordul, illetve kikapcsol.
+
+### E-mail küldő prgramkód (Sheet1):
+```c
+VERSION 1.0 CLASS
+BEGIN
+  MultiUse = -1  'True
+END
+Attribute VB_Name = "Sheet1"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = True
+Private Sub Worksheet_Change(ByVal Target As Range)
+
+    Dim KeyCells As Range
+    Set KeyCells = Range("F:F")
+    Dim val As String
+    
+If Not Application.Intersect(KeyCells, Range(Target.Address)) _
+           Is Nothing Then
+    val = Cells(Rows.Count, 6).End(xlUp).Value
+    If val = "vendeg" Then
+            Call Mail
+        Else
+           
+    End If
+        
+
+End If
+End Sub
+```
+Ez a rész figyeli azt, hogy érkezik-e be adat, amennyiben érkezik elindítja a levélküldő programot. A program mindig az Excel file F oszlopának utolsó elemét kapja meg, ha a mezőben a vendég szó szerepel meghívja a Mail-t, mely egy mások által előre megírt program, ami Outlook-on keresztül működik.
+```c
+Sub Mail()
+    Dim OutApp As Object
+    Dim OutMail As Object
+    Dim strbody As String
+    Dim vnev As String
+    Dim vtnev As String
+    Dim vdate As String
+    
+    vnev = Cells(Rows.Count, 3).End(xlUp).Value
+    vtnev = Cells(Rows.Count, 5).End(xlUp).Value
+    vdate = Cells(Rows.Count, 1).End(xlUp).Value & " " & Format(Cells(Rows.Count, 2).End(xlUp).Value, "h:m:s")
+    Set OutApp = CreateObject("Outlook.Application")
+    Set OutMail = OutApp.CreateItem(0)
+
+    strbody = "Hello egy vendég belépett a szobába" & vbNewLine & vbNewLine & _
+              "NÉV: " & vnev & vbNewLine & _
+              "BEENGEDTE: " & vtnev & vbNewLine & _
+              "EKKOR: " & vdate & vbNewLine & _
+              "MINDENKI A SAJÁT VENDÉGEIÉRT TARTOZIK FELELÕSSÉGGEL! A VENDÉGEK BELÉPÉSÉRÕL A SZOBA MINDEN LAKÓJA ÉRTESÍTÉST KAP!"
+
+    On Error Resume Next
+    With OutMail
+        .To = "pap.martin227@gmail.com"
+        .CC = "janoki.lilla@gmail.com"
+        .BCC = ""
+        .Subject = "vendég belépés"
+        .Body = strbody
+        'You can add a file like this
+        '.Attachments.Add ("C:\test.txt")
+        .Send   'or use .Display
+    End With
+    On Error GoTo 0
+
+    Set OutMail = Nothing
+    Set OutApp = Nothing
+End Sub
+```
+A format függvény azért volt szükséges, mert használata nélkül az időt tizedestörtként jelenítette meg az e-mail. Az OutApp más levelezőprogram használata esetén természetesen a programnak megfelelően változtatható. Az strbody segíttségével szövegeztük meg az e-mailt, mely tartalmazza , hogy ki lépett be, az illető mely lakó vendége, illetve, hogy mikor történt a belépés. A program valamilyen hiba esetén továbblép. Az OutMail Outlookhoz tartozó programrész, melyben beállíthatjuk, hogy a levél ki(k)nek megy, mi a tárgya, illetve szövege, valamint file(ok) csatolására is van lehetőség, mere nekünk most nem volt szükségünk. Ezután a program befejződik. A log-oláshoz szükséges további kód a PLX-DAQ file-ban megtalálható.
 ## Tesztelés
 
 ## Fejlesztési lehetőségek
