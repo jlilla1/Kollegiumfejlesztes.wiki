@@ -44,7 +44,7 @@ byte motorPin4=6;
 byte motorPin5=5;
 byte motorPin6=3;
 ```
-Itt a motor bekötése látható, a byte típust memóriatakarékosság szempontjából előnyösnek találtuk, ezért használjuk, illetve a továbbiakban az int típus is erre szolgál. Mivel nem rendelkeztünk külön motorvezérlő egységgel, így ennél kesevebb kábellel nem tudtunk elegendő áramot juttatni a motorba. Itt a tömbben tárolás is megfelelő opció lehet.
+Itt a motor bekötése látható, a byte típust memóriatakarékosság szempontjából előnyösnek találtuk, ezért esett rá a választásunk, illetve a továbbiakban az int típus is erre szolgál. Mivel nem rendelkeztünk külön motorvezérlő egységgel, így ennél kesevebb kábellel nem tudtunk elegendő áramot juttatni a motorba. Itt a tömbben tárolás is megfelelő opció lehet.
 ```c
 struct tulaj{
   char nev[30];
@@ -63,8 +63,8 @@ struct LED{
   byte buttonPin;
 };
 ```
-Itt definiáljuk a használt struct-okat. A tulaj, illetve a vendeg a belépő jogosultságokhoz tartozó struktúrák, melyekben megtalálhatóak az egyértelmű azonosításhoz szükséges adatok, azaz a név (nev) és a Neptun-kód (nept). Mindez az egyértelmű hozzárendelést szolgálja. A tulaj esetén szerepel még az egyes személyekhez tartozó vendégek száma (vdb). A kollégiumi szabályzat szerint egy embernek legfeljebb három vendége lehet, így nincs szükség byte-nál nagyobb típusra. A vendeg struct-ban szereplő tulaj mezőre amiatt van szükség, hogy meg tudjuk határozni, hogy, mely vendég, mely lakóhoz tartozik. Erre biztonsági és felelősségvállalási szempontok miatt van szükség. Mindkét esetben a nept mező korlátja a zárókarakterek végett 6 helyett 7-re van állítva. 
-A LED struct-ban az egyes LED színekhez rendeljük hozzé a gombokat.
+Itt definiáljuk a használt struct-okat. A tulaj, illetve a vendeg a belépő jogosultságokhoz tartozó struktúrák, melyekben megtalálhatóak az egyértelmű azonosításhoz szükséges adatok, azaz a név (nev) és a Neptun-kód (nept). Mindez az egyértelmű hozzárendelést szolgálja. A tulaj esetén szerepel még az egyes személyekhez tartozó vendégek száma (vdb). A kollégiumi szabályzat szerint egy embernek legfeljebb három vendége lehet, így nincs szükség byte-nál nagyobb típusra. A vendeg struct-ban szereplő tulaj mezőre azért van szükség, hogy meg tudjuk határozni, hogy mely vendég, mely lakóhoz tartozik. Erre biztonsági és felelősségvállalási szempontok miatt van szükség. Mindkét esetben a nept mező hosszát a fix zárókarakter miatt volt szükséges 6 helyett 7-re van állítani. 
+A LED struct-ban az egyes LED színekhez rendeljük hozzá a gombokat.
 ```c
 const LED myLed[] ={{10,4},{9,2},{11,7}};
 
@@ -73,11 +73,11 @@ vendeg V[12]={{"Gipsz Jakab","AAAAAA",0},{"John Doe","BBBBBB",0},{"Valaki Valami
 byte buttonState = 0; 
 byte n = 10;
 ```
-Mivel a LED-ek, illetve a gombok bemenete is fix, így a konstans megfelelő megoldás, a tömb a három LED színek megfelelően a LED lábak, valamint a hozzájuk tartozó gombok bemeneteit kapcsolja össze.
-A tulaj tömbbe a szobában lakó személyek vannak felvéve, ami természetesen egy mindennapokban használt rendszer esetén változó. Így az adatbázisban egy szobaszám oszlop felvételével lehetne kiválasztani, hogy mely szoba lakóinak nevére van szükség.
+Mivel a LED-ek, illetve a gombok bemenete is fix, így a konstans megfelelő megoldás. A tömb a három LED színnek megfelelően a LED lábak, valamint a hozzájuk tartozó gombok bemeneteit kapcsolja össze.
+A tulaj tömbbe a szobában lakó személyek vannak felvéve. Természetesen ez egy mindennapokban használt rendszer esetén változik, nem négy fix emberrel operálunk. Erre megoldás az adatbázisban egy szobaszám oszlop felvétel lehetne, melyben ki tudnánk választani, hogy mely szoba lakóinak nevére van szükség.
 A vendeg tömb fix 12 elemének oka az, hogy minden lakóhoz legfeljebb 3 vendég tartozhaz, a szoba lakói pedig maximum 4-en lehetnek. Amennyiben adatbázist használunk, az utolsó mezőben valószínűleg egy név fog szerepelni, de mivel mi fixen 4 személlyel dolgoztunk, a helytakarékosság miatt indexeket használtunk a vendégek és a tulajok összekötéséhez.
 A buttonState értéke alaphelyzetben 0, lényegében egy bool változóként funkcionál, értéke 0 vagy 1 lehet, amennyiben 0, akkor a gomb nincs lenyomva.
-Az n segédváltozó csak a szimuláció része, a random generáláshoz szükséges. A alapértéknek a generáláson kívül eső értéket adtunk.
+Az n segédváltozó, csak a szimuláció része, a random generáláshoz szükséges. A alapértéknek a generáláson kívül eső értéket adtunk.
 ```c
 void setup() {
   
@@ -108,7 +108,7 @@ void setup() {
   Serial.println("RESETTIMER"); 
 }
 ```
-Ebben a a kódrészben az Arduino Leonardo egység felprogramozása található. Itt határoztuk meg az alapinformációkat, azaz az egyes pin-ek jellegét. A Serial.begin az adatbevitelhez szükséges, ezzel indítjuk el a kommunikációt, pontosabb leírás a PLX-DAQ file dokumentációjában található. A motor pin-eket OUTPUT-ra állítottuk, így áramot adunk rájuk, valamint a gombokat az adatbekérés érdekében IN-, míg a LED-et OUTPUT-ra állítottuk. Az ebben a részletben szereplő utolsó for ciklusban azt vizsgáljuk, hogy mely tulajhoz hány vendég tartozik, amennyiben valaki új vendéget szeretne hozzáadni, ám ez a vizsgálat nem feltétlen szükséges. A "RESETTIMER" sorról szintén megtalálható minden információ a PLX-DAQ file dokumentációjában.
+Ebben a kódrészben az Arduino Leonardo egység felprogramozása található. Itt határoztuk meg az alapinformációkat, azaz az egyes pin-ek jellegét. A Serial.begin az adatbevitelhez szükséges, ezzel indítjuk el a kommunikációt, pontosabb leírás a PLX-DAQ file dokumentációjában található. A motor pin-eket OUTPUT-ra állítottuk, így áramot adunk rájuk, valamint a gombokat az adatbekérés érdekében IN-, míg a LED-et a fényjelzés miatt OUTPUT-ra állítottuk. Az ebben a részletben szereplő utolsó for ciklusban azt vizsgáljuk, hogy mely tulajhoz hány vendég tartozik. Ezt annek érdekébentesszük, hogy ha valaki új vendéget szeretne hozzáadni, ám ez a vizsgálat nem feltétlen szükséges. A "RESETTIMER" sorról szintén megtalálható minden információ a PLX-DAQ file dokumentációjában.
 ```c
 void loop() {
   for(byte i =0; i<3; i++){
@@ -165,7 +165,7 @@ void loop() {
   }
 }
 ```
-Itt négy egymásba ágyazott függvény található, a void loop a futás során folyamatosan működik, a for ciklus folyamatosan figyeli a LED tömböt és végighalad rajta, ám a gyors futási idő miatt azonban mi ebből semmilyen késedelmet nem érzékelünk. Az if függvény minden alkalommal végigmegy a gombokon és megvizsgálja, hogy azok le vannak e nyomva (myLed[i].buttonPin), ha az érték HIGH, akkor a LED felvillan. A switch case pedig attól függően, hogy mely gombot nyomtuk le eldönti a további teendőket. Amennyiben tulaj vagy vednég lép be a Log file-ban megjelenik a belépés ideje, a belépő neve, valamint Neptun-kódja. Vendég esetében az is szerepel, hogy a személy mely tulajhoz tartozik. Mindezek mellett még látható a jogosultság is a táblázatban. Idegen esetén adatok nem kerülnek rögzítésre a file-ban, valós rendszer esetén ezt célszerű megváltoztatni (pl.: amennyiben egy szintfelelős lép be a szobába érdemes lehet jelezni a bentlakóknak). Amennyiben az érték LOW, a LED nem villan fel. Amennyiben a belépni kívánó személy arra jogosult, az open függvény elindul.
+Itt négy egymásba ágyazott függvény található, a void loop a futás során folyamatosan működik, a for ciklus folyamatosan figyeli a LED tömböt és végighalad rajta, ám a gyors futási idő miatt mi ebből semmiféle késedelmet nem érzékelünk. Az if függvény minden alkalommal végigmegy a gombokon és megvizsgálja, hogy azok le vannak-e nyomva (myLed[i].buttonPin), ha az érték HIGH, akkor a LED felvillan. A switch case pedig attól függően, hogy mely gombot nyomtuk le eldönti a további teendőket. Amennyiben tulaj vagy vednég lép be, a Log file-ban megjelenik a belépés ideje, a belépő neve, valamint Neptun-kódja. Vendég esetében az is szerepel, hogy a személy mely tulajhoz tartozik. Mindezek mellett még látható a jogosultság is a táblázatban. Idegen esetén adatok nem kerülnek rögzítésre a file-ban, valós rendszer esetén ezt célszerű megváltoztatni (pl.: amennyiben egy szintfelelős lép be a szobába érdemes lehet jelezni a bentlakóknak). Hogyha az érték LOW, a LED nem villan fel. Amennyiben a belépni kívánó személy arra jogosult, az open függvény elindul.
 ```c
 void open(){
   digitalWrite(13,0);
@@ -276,7 +276,7 @@ Sub Mail()
     Set OutApp = Nothing
 End Sub
 ```
-A format függvény azért volt szükséges, mert használata nélkül az időt tizedestörtként jelenítette meg az e-mail. Az OutApp más levelezőprogram használata esetén természetesen a programnak megfelelően változtatható. Az strbody segíttségével szövegeztük meg az e-mailt, mely tartalmazza , hogy ki lépett be, az illető mely lakó vendége, illetve, hogy mikor történt a belépés. A program valamilyen hiba esetén továbblép. Az OutMail Outlookhoz tartozó programrész, melyben beállíthatjuk, hogy a levél ki(k)nek megy, mi a tárgya, illetve szövege, valamint file(ok) csatolására is van lehetőség, mere nekünk most nem volt szükségünk. Ezután a program befejződik. A log-oláshoz szükséges további kód a PLX-DAQ file-ban megtalálható.
+A format függvény azért volt szükséges, mert használata nélkül az időt tizedestörtként jelenítette meg az e-mail. Az OutApp más levelezőprogram használata esetén természetesen a programnak megfelelően változtatható. Az strbody segíttségével szövegeztük meg az e-mailt, mely tartalmazza , hogy ki lépett be, az illető mely lakó vendége, illetve, hogy mikor történt a belépés. A program valamilyen hiba esetén továbblép. Az OutMail Outlookhoz tartozó programrész, melyben beállíthatjuk, hogy a levél ki(k)nek megy, mi a tárgya, illetve szövege, valamint file(ok) csatolására is van lehetőség, mely funkcióra nekünk most nem volt szükségünk. Ezután a program befejződik. A log-oláshoz szükséges további kód a PLX-DAQ file-ban megtalálható.
 ## Tesztelés
 
 ## Fejlesztési lehetőségek
