@@ -206,6 +206,7 @@ void open(){
 }
 ```
 Ez a függvény nyitja ki az ajtót, azaz forgatja el a motort. A forgatási mechanizmus 350-ig fut (mivel így fordul el 90°-kal), majd 5s késleltetés után visszafordul, illetve kikapcsol.
+plx-daq: https://forum.arduino.cc/index.php?topic=437398.msg3251256#msg3251256
 
 ### E-mail küldő prgramkód (Sheet1):
 ```c
