@@ -4,7 +4,7 @@
 A kollégiumfejlesztési projekt az ajtónyitórendszer modernizálását mutatja be. A fejlesztés lényege a kulcsok lecserélése ujjlenyomatolvasókra, melyek beépítése nem igényelne komolyabb szerkezeti változtatást, valamint költséghatékony módon történne. Az időbeli, valamint anyagi korlát miatt ez csak egy prototípus, mely az ujjlenyomatolvasó helyett gombokkal operál. Az ajtó egy motor segítségével nyílik ki, vagy záródik be, melyet a belépő jogosultsága határoz meg. A modellben az egyes gombok jelentik az egyes jogosultságokat, ezek a tulajdonos, a vendég és az idegen. A rendszer a tulajdonosokat e-mail-ben értesíti, amennyiben egy vendég belépett a szobába (az értesítés tartalmazza azt is, hogy a vendég mely tulajdonoshoz kapcsolható). A jelenlegi rendszer a belépési adatokat egy Excel táblába gyűjti ki.
 
 ## Tervezési fázis
-A projekt az első gondolatok szerint egy ujjlenyomatolvasóval operáló prototípus lett volna, ám ezt az ötletet elvetettük (az okára a „Felmerülő problémák” cím alatt fogok kitérni). Az ujjlenyomatolvasót először négy, majd három nyomógombra cseréltük, melyek eredetileg 1-1 LED-del voltak összekapcsolva, melyet a későbbiek folyamán egy RGB LED-re cseréltünk a kábelek átláthatósága és a letisztultabb forma érdekében. 
+A projekt az első gondolatok szerint egy ujjlenyomatolvasóval operáló prototípus lett volna, ám ezt az ötletet elvetettük (az okára a „Felmerülő problémák” cím alatt még visszatérünk). Az ujjlenyomatolvasót először négy, majd három nyomógombra cseréltük, melyek eredetileg 1-1 LED-del voltak összekapcsolva, melyet a későbbiek folyamán egy RGB LED-re cseréltünk a kábelek átláthatósága és a letisztultabb forma érdekében. 
 
 ## Felmerülő problémák
 - Az első probléma, amibe ütköztünk az ujjlenyomatolvasó szenzor beszerzése volt. A dilemmánk az volt, hogy a megbízható belföldi forrásból beszerezhető modell meghaladta az anyagi korlátjainkat, a külföldről behozható olcsóbb modellek esetében féltünk, hogy nem fog megfelelően funkcionálni, vagy esetleg nem is érkezik meg az szükséges időn belül. Ezeket mérlegelve, valamint szaktanári engedélyt kérve döntöttünk a gombos megoldás mellett.
@@ -46,7 +46,7 @@ byte motorPin4=6;
 byte motorPin5=5;
 byte motorPin6=3;
 ```
-Itt a motor bekötése látható, a byte típust memóriatakarékosság szempontjából előnyösnek találtuk, ezért esett rá a választásunk, illetve a továbbiakban az int típus is erre szolgál. Mivel nem rendelkeztünk külön motorvezérlő egységgel, így ennél kesevebb kábellel nem tudtunk elegendő áramot juttatni a motorba. Itt a tömbben tárolás is megfelelő opció lehet.
+Itt a motor bekötése látható, a byte típust memóriatakarékosság szempontjából előnyösnek találtuk, ezért esett rá a választásunk. Mivel nem rendelkeztünk külön motorvezérlő egységgel, így ennél kesevebb kábellel nem tudtunk elegendő áramot juttatni a motorba. Itt a tömbben tárolás is megfelelő opció lehet.
 ```c
 struct tulaj{
   char nev[30];
@@ -208,7 +208,9 @@ void open(){
 }
 ```
 Ez a függvény nyitja ki az ajtót, azaz forgatja el a motort. A forgatási mechanizmus 350-ig fut (mivel így fordul el 90°-kal), majd 5s késleltetés után visszafordul, illetve kikapcsol.
-plx-daq: https://forum.arduino.cc/index.php?topic=437398.msg3251256#msg3251256
+
+### PLX-DAQ file:
+https://forum.arduino.cc/index.php?topic=437398.msg3251256#msg3251256
 
 ### E-mail küldő prgramkód (Sheet1):
 ```c
@@ -280,7 +282,9 @@ Sub Mail()
 End Sub
 ```
 A format függvény azért volt szükséges, mert használata nélkül az időt tizedestörtként jelenítette meg az e-mail. Az OutApp más levelezőprogram használata esetén természetesen a programnak megfelelően változtatható. Az strbody segíttségével szövegeztük meg az e-mailt, mely tartalmazza , hogy ki lépett be, az illető mely lakó vendége, illetve, hogy mikor történt a belépés. A program valamilyen hiba esetén továbblép. Az OutMail Outlookhoz tartozó programrész, melyben beállíthatjuk, hogy a levél ki(k)nek megy, mi a tárgya, illetve szövege, valamint file(ok) csatolására is van lehetőség, mely funkcióra nekünk most nem volt szükségünk. Ezután a program befejződik. A log-oláshoz szükséges további kód a PLX-DAQ file-ban megtalálható.
+
 ## Tesztelés
+A tesztelés során a modell megfelelően funkcionált. Kisebb bonyodalmat jelentett a gombok, valamint a motor időnkénti érintkezési hibája. A szerkezet az elvárt funkcióknak megfelelően működött, elfordította a kulcsot a zárban, valamint a késleltetés után vissza is csukta azt. Az e-mail küldést is végrehajtotta vendég belépése esetén.
 
 ## Fejlesztési lehetőségek
 - A jelenlegi fázisban mi egy olyan prototípust készítettünk, mely gombokkal operál, valamint az adatokat egy Excel fájlba gyűjti, mely természetesen csak a prototípus adatmennyiségét képes kezelni. Az értesítési rendszer e-mail-en keresztül működik.
