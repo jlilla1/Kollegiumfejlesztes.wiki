@@ -11,7 +11,7 @@ A projekt az első gondolatok szerint egy ujjlenyomatolvasóval operáló protot
 - Problémát jelentett még a kábelek elrendezése, melyek akadályozták a gombok lenyomását, az elrendezés, valamint a három LED egy RGB LED-re cserélése nagyban megkönnyítette a dolgunkat.
 ## Áramköri rajzok
 
-![ok](https://drive.google.com/file/d/1frislRh-I9aLfQlo3m1WxnK3ZdhzZLVb/view?usp=sharing)
+![kapcsolasirajz](https://user-images.githubusercontent.com/45033736/71089844-f27dbf80-21a1-11ea-9e0a-6ba0255db6c9.png)
 
 ## Felhasznált elemek
 - Arduino Leonardo
@@ -20,6 +20,8 @@ A projekt az első gondolatok szerint egy ujjlenyomatolvasóval operáló protot
 - 1 db DC motor
 - 4 db ellenállás (4.70 KΩ)
 - kábelek
+
+![felhasznalt elemek](https://user-images.githubusercontent.com/45033736/71090023-50120c00-21a2-11ea-871d-d1f8d9ddcd22.png)
 
 A gombok, LED-k és funkcióik:
 
